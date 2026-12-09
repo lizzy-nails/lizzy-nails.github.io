@@ -275,16 +275,23 @@
   $('colors').addEventListener('mouseleave', () => { $('color-name').innerHTML = colorLabel(st.color) || '&nbsp;'; });
   $('shuffle').onclick = () => { st.seed = Math.floor(Math.random() * 1e6); preview(); };
 
+  function bookingPrice() {
+    const level = lvl();
+    return {
+      price: len().price + level.price + adds().reduce((sum, addon) => sum + addon.price, 0),
+      price_from: level.id === 'crazy',
+    };
+  }
+
   function summary() {
-    const s = svc(), l = lvl(), a = adds();
-    const total = len().price + l.price + a.reduce((n, x) => n + x.price, 0);
+    const s = svc(), l = lvl(), a = adds(), { price, price_from } = bookingPrice();
     let when = 'Выбери окно в календаре';
     if (st.date) {
       const [y, m, d] = st.date.split('-').map(Number);
       when = `${d} ${MONTHS_GEN[m - 1]}, ${WD[new Date(y, m - 1, d).getDay()]}` + (st.time ? ` в ${st.time}` : ' — выбери время');
     }
     const what = [s.name, len().name && 'длина ' + len().name, l.id && 'дизайн «' + l.name.toLowerCase() + '»', s.design && (st.color ? colorName() && 'цвет «' + colorName() + '»' : 'цвет на месте'), ...a.map(x => x.name.toLowerCase())];
-    $('summary').innerHTML = `<b>${when}</b><span>${what.filter(Boolean).join(' · ')}</span><strong>${l.id === 'crazy' ? 'от ' : ''}${fmt(total)}</strong>`;
+    $('summary').innerHTML = `<b>${when}</b><span>${what.filter(Boolean).join(' · ')}</span><strong>${price_from ? 'от ' : ''}${fmt(price)}</strong>`;
     $('submit').disabled = !(st.date && st.time);
   }
 
@@ -344,6 +351,7 @@
     const extra = [s.api && s.name, len().name && 'длина ' + len().name, s.design && !st.color && 'цвет выберет на месте', ...adds().map(x => x.name.toLowerCase())].filter(Boolean);
     Object.entries({
       date: st.date, time: st.time, minutes: need(), service: s.api || s.id, length: len().nails || 'short', design: l.id, color: s.design ? st.color : '',
+      ...bookingPrice(),
       name: f.name.value, phone: f.phone.value, contact: f.contact.value, website: f.website.value,
       comment: (extra.length ? `[${extra.join('; ')}] ` : '') + f.comment.value,
     }).forEach(([k, v]) => fd.append(k, v));
