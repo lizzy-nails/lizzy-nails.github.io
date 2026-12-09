@@ -243,13 +243,11 @@ h3 { font-size: 1.15rem; font-weight: 700; }
 .price-list--dark .pl b { color: var(--pink); }
 
 .about { display: grid; grid-template-columns: 1fr 1.2fr; gap: 56px; align-items: center; }
-.about__pic { position: relative; background: var(--ink); border: var(--b); border-radius: 200px 200px var(--r) var(--r); padding: 60px 20px 20px; box-shadow: 8px 8px 0 var(--pink); }
-.about__pic svg { width: 100%; height: auto; display: block; }
+.about__pic { position: relative; background: var(--ink); border: var(--b); border-radius: 200px 200px var(--r) var(--r); padding: 16px; box-shadow: 8px 8px 0 var(--pink); overflow: hidden; }
+.about__pic img { width: 100%; height: auto; display: block; border-radius: 190px 190px calc(var(--r) - 8px) calc(var(--r) - 8px); object-fit: cover; aspect-ratio: 4/3; }
 .facts { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 12px; }
 .facts li { background: var(--white); border: var(--b); border-radius: 14px; padding: 12px 16px; font-weight: 600; }
 .facts b { font-family: var(--display); color: var(--pink-d); margin-right: 4px; }
-.about__cat { margin-top: 20px; }
-.about__cat img { display: block; width: 100%; max-width: 360px; border: var(--b); border-radius: 22px; box-shadow: 8px 8px 0 var(--pink); height: auto; aspect-ratio: 4/3; object-fit: cover; }
 
 /* ── где я: карта ──────────────────── */
 .where { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 22px; align-items: stretch; }

@@ -382,7 +382,7 @@
   };
 
   /* ── static sections ───────────────────────────────── */
-  Nails.render($('about-hand'), { design: 'medium', length: 'medium', color: '#141014', seed: 42 });
+  if ($('about-hand')) Nails.render($('about-hand'), { design: 'medium', length: 'medium', color: '#141014', seed: 42 });
   // уровни дизайна и цены сейчас скрыты в index.html — рисуем, только если блоки есть
   if ($('level-cards')) {
     $('level-cards').innerHTML = LEVELS.filter(l => l.id).map(l => `
