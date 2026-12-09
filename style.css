@@ -248,6 +248,8 @@ h3 { font-size: 1.15rem; font-weight: 700; }
 .facts { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 12px; }
 .facts li { background: var(--white); border: var(--b); border-radius: 14px; padding: 12px 16px; font-weight: 600; }
 .facts b { font-family: var(--display); color: var(--pink-d); margin-right: 4px; }
+.about__cat { margin-top: 20px; }
+.about__cat img { display: block; width: 100%; max-width: 360px; border: var(--b); border-radius: 22px; box-shadow: 8px 8px 0 var(--pink); height: auto; aspect-ratio: 4/3; object-fit: cover; }
 
 /* ── где я: карта ──────────────────── */
 .where { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 22px; align-items: stretch; }
